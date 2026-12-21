@@ -1,89 +1,144 @@
-# Nassau Candy: Product Line Profitability and Margin Performance
+# Nassau Candy: Product Line Profitability & Margin Performance Analysis
 
-An interactive Streamlit dashboard that shows which products, divisions and factories make money,
-which ones are margin risks, and what to do about each one.
+An interactive Streamlit dashboard that shows which products, divisions and factories drive Nassau Candy Distributor's profit, where margins are weak, and what actions to take.
 
-![Product overview](docs/screenshots/1_product_overview.png)
+[**Live dashboard**](https://candy-margin-insights.streamlit.app/) · [**Source code**](https://github.com/undilahari-ai/nassau_candy)
 
-## Headline findings (all data, repeat lines removed)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.52%2B-FF4B4B?logo=streamlit&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)
+![Plotly](https://img.shields.io/badge/Plotly-3F4F75?logo=plotly&logoColor=white)
+![Tests](https://img.shields.io/badge/Tests-20%20passing-brightgreen?logo=pytest&logoColor=white)
 
-- Sales **$138,284**, gross profit **$91,076**, gross margin **65.9%**, 37,667 units, 5,067 orders.
-- **5 Wonka Bars make 95% of profit.** Chocolate is 93% of sales; Sugar (6 products) is 0.3%.
-- **5 of 15 products make 80% of profit.** 9 products each earn under 0.5% of profit.
-- **Kazookles is the one real margin risk**: 7.7% margin, $0.25 profit per unit.
-- **Lot's O' Nuts and Wicked Choccy's make 95% of profit.** The Other Factory has a 12% margin.
-- Sales grew **44% in 2025**. Sep to Dec bring 52% of yearly sales.
+[![Dashboard preview](docs/screenshots/dashboard_overview.webp)](https://candy-margin-insights.streamlit.app/)
 
-Full write-up: [`docs/Research_Paper.docx`](docs/Research_Paper.docx) and
-[`docs/Executive_Summary.docx`](docs/Executive_Summary.docx) (same text as the `.md` files beside them).
+## Overview
 
-## Run it
+High sales do not always mean high profit. This project analyses 10,194 order lines (January 2024 to December 2025; 15 products, 3 divisions, 5 factories) to help decide what to protect, reprice or review.
 
-1. Install Python 3.10 or newer.
-2. `pip install -r requirements.txt` (needs **Streamlit 1.52 or newer**)
-3. `streamlit run app.py`, then open http://localhost:8501
-4. Tests: `python -m pytest -q` (20 tests)
+## Key results
 
-The factory map loads its base map from the internet; everything else works offline.
+313 exact repeat lines are removed by default.
 
-## Filters (left sidebar)
+| KPI | Result |
+| --- | ---: |
+| Total sales | $138,284 |
+| Gross profit | $91,076 |
+| Gross margin | 65.9% |
+| Units sold | 37,667 |
+| Orders | 5,067 |
+| Sales growth, 2025 vs 2024 | +44% |
 
-| Filter | What it does |
-|---|---|
-| Remove exact repeat lines | Drops 313 rows that are identical to another row except Row ID. On by default |
-| Order date range | Limits every chart and number to those dates. Pick both dates; it waits for the second |
-| Division | Show one or more divisions |
-| Margin risk threshold | Products below this margin are flagged red and get a "Reprice" action |
-| Find a product | Filters the table and fades other products in the profit bars and the cost-vs-sales scatter |
+- **Profit is concentrated.** Five Wonka Bar products earn about 95% of gross profit, and five products make 80% of it.
+- **Chocolate leads,** with about 93% of sales and 95% of profit.
+- **Kazookles is the margin risk:** a 7.7% margin, or $0.25 profit per unit.
+- **Eight small products** each earn under 0.5% of sales and profit, so they are candidates for review.
+- **Sales are seasonal.** September to December brings about 52% of yearly sales.
 
-KPI cards show the change against the previous period of the same length when the data goes back that far.
+## Dashboard features
 
-## Tabs
+- Filters for date range, division, product and margin threshold.
+- Option to include or exclude repeat lines.
+- KPI cards and business insights that update with the filters.
+- Product profitability and margin analysis.
+- Division, region and factory performance, with a factory map.
+- Profit concentration (Pareto) analysis.
+- One recommended action per product: Protect, Maintain, Reprice / renegotiate, or Discontinuation review.
+- CSV download.
 
-1. **Product overview**: profit leaderboard, revenue vs profit share, margin table with action, monthly and year-on-year trend
-2. **Division performance**: sales vs profit, weighted vs simple margin, margin spread, regions
-3. **Cost & risk**: cost vs sales scatter, margin risk flags, cost share, margin stability
-4. **Profit concentration**: Pareto (80/20) charts, top states, customer dependence
-5. **Factories**: profit and margin by factory, factory map
-6. **Actions**: Protect, Maintain, Reprice / renegotiate cost, or Discontinuation review for every product
-7. **Data notes**: data findings and every formula used
+## Data preparation
 
-## Data cleaning (what changed and why)
+- 10,194 original order lines, covering January 2024 to December 2025.
+- Corrected the product label and set divisions from the Product ID prefix.
+- Flagged 313 exact repeat lines and excluded them by default.
+- Calculated gross profit, gross margin and profit per unit.
+- Counted orders as one customer on one day.
 
-| Step | Detail |
-|---|---|
-| Labels | "Wonka Bar -Scrumdiddlyumptious" had a missing space and is corrected |
-| Division | Division follows the Product ID prefix. Fizzy Lifting Drinks moves from Sugar to Other (code OTH, and the brief lists it under Other) |
-| Repeat lines | 313 rows (2.5% of sales, all Chocolate) are identical to another row except Row ID. Removed by default, can be kept |
-| Orders | Order ID is country + year + customer + product, so it is not an order. One customer on one day = one order (5,067) |
-| Invalid rows | Rows with zero or negative sales or units would be dropped (none found) |
-| Missing values | None. Gross profit = sales - cost on every row |
-| Ship dates | 2.5 to 4.5 years after the order date, so they are placeholders. Shipping speed and routes are not analysed |
-| Factory | Added from the product-to-factory table in the project brief |
+## Methodology
 
-## Action rules
+1. Load and clean the data.
+2. Explore the data.
+3. Calculate gross profit and margin.
+4. Analyse products, divisions and factories.
+5. Measure profit concentration.
+6. Flag low-margin and low-contribution products.
+7. Recommend an action for each product.
 
-| Action | Rule |
-|---|---|
-| Reprice / renegotiate cost | Margin below the slider value and at least 0.5% of revenue |
-| Discontinuation review | Under 0.5% of profit and under 0.5% of revenue |
-| Protect | At least 5% of profit and margin above the slider value |
-| Maintain | Everything else |
+## Technology
 
-## Project layout
+Python · Streamlit · Pandas · NumPy · Plotly · Pytest · Git and GitHub · Streamlit Community Cloud
 
-```
-app.py                  Streamlit app (tabs, filters, charts)
-src/load_data.py        cleaning, factory mapping, cleaning report
-src/analytics.py        KPIs, summaries, Pareto, actions, computed insights
-src/theme.py            colours and styling
-tests/test_analytics.py 20 tests
-data/                   source CSV
-docs/                   research paper, executive summary, screenshots
+## Run locally
+
+```bash
+git clone https://github.com/undilahari-ai/nassau_candy.git
+cd nassau_candy
+python -m venv .venv
 ```
 
-## Known limits
+Activate the environment:
 
-- Each product has one price and one unit cost for the whole period, so product margins never change over time. Margin volatility is zero for the products that can be measured.
-- The 313 repeat lines may be real repeat purchases; the sidebar box lets you keep them.
-- No shipping cost or usable ship dates, so route efficiency cannot be measured.
+```bash
+# Windows (PowerShell)
+.venv\Scripts\Activate.ps1
+
+# macOS / Linux
+source .venv/bin/activate
+```
+
+Install and run:
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Open http://localhost:8501. The factory map needs an internet connection.
+
+Run the tests:
+
+```bash
+python -m pytest -q
+```
+
+## Project structure
+
+```text
+nassau_candy/
+├── app.py
+├── requirements.txt
+├── data/
+│   └── Nassau Candy Distributor.csv
+├── src/
+│   ├── analytics.py
+│   ├── load_data.py
+│   └── theme.py
+├── tests/
+│   └── test_analytics.py
+└── docs/
+    └── screenshots/
+        ├── dashboard_overview.webp
+        ├── 2_division.png
+        ├── 3_cost_risk.png
+        ├── 4_concentration.png
+        ├── 5_factories.png
+        ├── 6_actions.png
+        └── 7_data_notes.png
+```
+
+## Limitations
+
+- Prices and costs are fixed for the whole period.
+- Some repeat lines may be genuine repeat purchases.
+- Shipping dates are placeholders and shipping costs are unavailable.
+- Some products have small samples.
+- Seasonality is based on two years of data.
+
+## Documentation
+
+- [Research paper and executive summary](https://drive.google.com/file/d/1Co9IRqVnC3IV-UJgdahXdFdojoejBwE7/view?usp=sharing)
+
+## Author
+
+**Undi Lahari**, BCA, B.V. Raju College, Bhimavaram
+[GitHub](https://github.com/undilahari-ai) · [Live dashboard](https://candy-margin-insights.streamlit.app/)
