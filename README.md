@@ -140,5 +140,5 @@ nassau_candy/
 
 ## Author
 
-**Undi Lahari**, BCA, B.V. Raju College, Bhimavaram
+**Undi Lahari**,
 [GitHub](https://github.com/undilahari-ai) · [Live dashboard](https://candy-margin-insights.streamlit.app/)
